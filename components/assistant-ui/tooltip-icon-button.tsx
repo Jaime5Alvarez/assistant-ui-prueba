@@ -1,6 +1,6 @@
 "use client";
 
-import { ComponentPropsWithRef, forwardRef } from "react";
+import { ComponentPropsWithRef } from "react";
 import { Slottable } from "@radix-ui/react-slot";
 
 import {
@@ -16,10 +16,14 @@ export type TooltipIconButtonProps = ComponentPropsWithRef<typeof Button> & {
   side?: "top" | "bottom" | "left" | "right";
 };
 
-export const TooltipIconButton = forwardRef<
-  HTMLButtonElement,
-  TooltipIconButtonProps
->(({ children, tooltip, side = "bottom", className, ...rest }, ref) => {
+export const TooltipIconButton = ({
+  children,
+  tooltip,
+  side = "bottom",
+  className,
+  ref,
+  ...rest
+}: TooltipIconButtonProps & { ref?: RefObject<HTMLButtonElement | null> }) => {
   return (
     <Tooltip>
       <TooltipTrigger asChild>
@@ -37,6 +41,6 @@ export const TooltipIconButton = forwardRef<
       <TooltipContent side={side}>{tooltip}</TooltipContent>
     </Tooltip>
   );
-});
+};
 
 TooltipIconButton.displayName = "TooltipIconButton";

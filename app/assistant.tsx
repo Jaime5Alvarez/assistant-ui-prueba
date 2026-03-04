@@ -6,6 +6,7 @@ import {
   AssistantChatTransport,
 } from "@assistant-ui/react-ai-sdk";
 import { lastAssistantMessageIsCompleteWithToolCalls } from "ai";
+import { ExcalidrawToolUI } from "@/components/assistant-ui/excalidraw-tool-ui";
 import { Thread } from "@/components/assistant-ui/thread";
 import {
   SidebarInset,
@@ -33,6 +34,7 @@ export const Assistant = () => {
 
   return (
     <AssistantRuntimeProvider runtime={runtime}>
+      <ExcalidrawToolUI />
       <SidebarProvider>
         <div className="flex h-dvh w-full pr-0.5">
           <ThreadListSidebar />
